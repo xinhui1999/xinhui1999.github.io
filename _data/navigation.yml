@@ -4,7 +4,7 @@ main:
     url: "/#about-me"
 
   - title: "Projects"
-    url: "/#research-projects"
+    url: "/#research-experiences"
 
   - title: "Publications"
     url: "/#publications"
