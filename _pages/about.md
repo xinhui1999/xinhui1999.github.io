@@ -10,23 +10,22 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-I am **Xinhui Shan**, a researcher passionate about robotics. My interest in robotics began in high school and has guided my academic path ever since. I received my **M.Sc. in Robotics, Cognition, and Intelligence** from the Technical University of Munich and my **B.Eng. in Automation** from Jilin University. Through my studies and research projects, I have developed experience in robot control, particularly in robot learning, robotic manipulation, quadrupedal locomotion, sim-to-real transfer, and model-based learning for adaptive robotic systems.
+I am **Xinhui(Lena) Shan**. I hold an **M.Sc. in Robotics, Cognition and Intelligence** from the Technical University of Munich, where my master's thesis received the highest grade (1.0), and a **B.Eng. in Automation** from Jilin University. From May 2025 to August 2026, I was a PhD student in Prof. Claudio Roncoli's group at KU Leuven, working on model-based reinforcement learning for traffic control. After discussing my research interests with him, I decided to return to robotics with his support.
 
-I am currently seeking PhD and research assistant positions in **robot learning and control**. I am particularly interested in developing intelligent and reliable robotic systems that can perceive, reason, and adapt in complex physical environments through robot learning and interaction.
+My research interest is **reliable robot learning**. My goal is a robot that uses learning to adapt to unseen scenarios and keeps its actions stable and safe. What I'm most interested in is how a robot can recognize that something has gone wrong, recover, and learn from the experience. I have studied reinforcement learning, world models and vision-language-action policies largely in separate projects. I'd now like to study how they can work together on real robots. I am applying for PhD positions in robot learning for Fall 2027.
 
 
 ## Research Interests
 
 - Reliable Robot Learning and Embodied AI
-- Vision-Language-Action Learning and World Models
-- Robotic Manipulation and Sim-to-Real Transfer
+- Reinforcement Learning, Vision-Language-Action Policies, and World Models
+- Legged Locomotion, Manipulation, and Sim-to-Real Transfer
 
 ## Research Experiences
 
-### Robotics, Learning, and Control
-
 <article class="project-item">
-  <h4 class="project-title">Trustworthy Vision-Language-Action Execution: A Selective Execution Layer for Frozen VLA Policies</h4>
+  <h4 class="project-title">Failure Prediction and Selective Execution for a Frozen VLA Policy</h4>
+  <p class="project-meta">Independent project, 06.2026, simulation (LIBERO)</p>
   <div class="project-layout">
     <div class="project-media">
       <video class="project-video" autoplay muted loop playsinline controls preload="metadata">
@@ -36,15 +35,34 @@ I am currently seeking PhD and research assistant positions in **robot learning 
     </div>
     <div class="project-details">
       <p><strong>Problem:</strong> A VLA policy outputs an action for every observation, even under occlusion, distribution shift, or low confidence. Can a frozen policy instead know when it is unreliable and choose among continuing, resampling, and stopping?</p>
-      <p><strong>Method:</strong>  I added a non-invasive selective execution layer to a frozen SmolVLA policy on LIBERO, combining ensemble-based failure probability, epistemic uncertainty, and a task/stage-conditioned Mahalanobis OOD detector into real Execute / Resample / Stop decisions.</p>
-      <p><strong>Outcome:</strong> On a 40-pair matched benchmark, the system cut unsafe continuation from 100% to 7.14% and reduced out-of-distribution action exposure by 98.94%, at the cost of a 33.3% false-stop rate, framing the capability–selectivity trade-off as the central open problem.</p>
-      <p><strong>Resources:</strong> <a href="">Github Code</a></p>
+      <p><strong>Method:</strong> I built a runtime monitor for SmolVLA, a vision-language-action policy whose weights I kept fixed. A five-model failure ensemble and a Mahalanobis out-of-distribution (OOD) detector decide before each action sequence whether to proceed, ask the policy for another sequence or stop.</p>
+      <p><strong>Outcome:</strong> On 40 pairs of runs from matched initial conditions, SmolVLA succeeded 19 times without the monitor and 11 times with it. The monitor stopped all 20 runs with an occluded camera, including four that SmolVLA had completed on its own. Without occlusion, it stopped 5 of the 15 runs that SmolVLA completed. Stopping the robot was easy. The harder question was how it could still finish the task.</p>
+    </div>
+  </div>
+</article>
+
+<article class="project-item">
+  <h4 class="project-title">Learned World Models for Model-Based Reinforcement Learning</h4>
+  <p class="project-meta">KU Leuven, 05.2025 – 08.2026, with Prof. Claudio Roncoli</p>
+  <div class="project-layout">
+    <div class="project-media">
+      <video class="project-video" autoplay muted loop playsinline controls preload="metadata">
+        <source src="/DLR.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <div class="project-details">
+      <p><strong>Problem:</strong> Allocate reversible lanes in a road network as demand changes. The system is only partly observed, and an action shows its effect with a delay.</p>
+      <p><strong>Method:</strong> I trained a dynamics model from interaction data and trained a PPO policy on its short rollouts. A 3-step unroll loss limits compounding error in the rollouts. I also implemented a physics model as the prior for a physics-informed residual model.</p>
+      <p><strong>Outcome:</strong> From the same state, I rolled all 27 lane allocations through the model and could see which one it favored. It was harder to tell when to trust that prediction.</p>
+      <p><strong>Evaluation Setting:</strong> SUMO simulation.</p>
     </div>
   </div>
 </article>
 
 <article class="project-item">
   <h4 class="project-title">Adaptive Quadrupedal Locomotion Based on Reinforcement Learning</h4>
+  <p class="project-meta">Master's thesis, TUM, 12.2023 – 06.2024, with Dr. Yuhong Huang in Prof. Alois Knoll's group</p>
   <div class="project-layout">
     <div class="project-media">
       <video class="project-video" autoplay muted loop playsinline controls preload="metadata">
@@ -53,16 +71,33 @@ I am currently seeking PhD and research assistant positions in **robot learning 
       </video>
     </div>
     <div class="project-details">
-      <p><strong>Problem:</strong> How can a small-scale quadrupedal robot adapt to complex terrains when only limited onboard sensing is available?</p>
-      <p><strong>Method:</strong> I constructed Fourier-transform-based state representations from IMU signals and designed a customized PPO-based control policy with task-adaptive rewards for ramps, stairs, and spiral staircases.</p>
-      <p><strong>Outcome:</strong> The policy achieved stable adaptive locomotion and in simulation, PPO converged within 0.25M timesteps without pre-training, with median success ≥0.9 on 5–10° ramps and 5–10 mm stairs (≈0.7 at the 15 mm limit).</p>
-      <p><strong>Resources:</strong> <a href="https://doi.org/10.48550/arXiv.2403.11788">arXiv preprint</a></p>
+      <p><strong>Problem:</strong> NeRmo, a small quadruped, has to climb ramps and stairs it cannot see. Its only sensor is a noisy inertial measurement unit (IMU).</p>
+      <p><strong>Method:</strong> Since the robot's motion is periodic, I extracted Fourier features from the gyroscope signal at the gait frequency and used them as inputs to a PPO policy. I designed rewards for forward progress, turning and stability.</p>
+      <p><strong>Outcome:</strong> In simulation, training converged within 0.25M timesteps without pre-training. Median success was at least 0.9 on 5–10° ramps and 5–10 mm stairs and about 0.7 on 15 mm stairs, which are close to the limit of NeRmo's gait. The robot also climbed a spiral staircase. I am co-first author of the paper.</p>
+      <p><strong>Resources:</strong> <a href="https://doi.org/10.48550/arXiv.2403.11788">arXiv preprint</a>. A revised version is submitted to RSS 2027.</p>
     </div>
   </div>
 </article>
 
 <article class="project-item">
-  <h4 class="project-title">Vision-Based Machine Learning Reaching Task and Sim2Real Applications</h4>
+  <h4 class="project-title">Visual–Inertial State Estimation and Autonomous Navigation</h4>
+  <p class="project-meta">TUM, 10.2022 – 03.2023</p>
+  <div class="project-layout">
+    <div class="project-media">
+      <video class="project-video" autoplay muted loop playsinline controls preload="metadata">
+        <source src="/AR_drone.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <div class="project-details">
+      <p><strong>Method:</strong> I integrated EKF camera–IMU fusion on an OKVIS 2 map, with bag-of-words relocalization, motion planning and PID control, and flew a Parrot AR Drone 2 in Gazebo and in real flights.</p>
+    </div>
+  </div>
+</article>
+
+<article class="project-item">
+  <h4 class="project-title">Visuomotor RL and Sim-to-Real Transfer for a KUKA Manipulator</h4>
+  <p class="project-meta">TUM, 04.2022 – 09.2022</p>
   <div class="project-layout">
     <div class="project-media">
       <img class="project-image" src="/Sim2Real.jpg" alt="Sim-to-real visual reaching pipeline and real KUKA robot demonstration">
@@ -76,23 +111,8 @@ I am currently seeking PhD and research assistant positions in **robot learning 
 </article>
 
 <article class="project-item">
-  <h4 class="project-title">Vision-Based Autonomous Navigation for Obstacle Avoidance</h4>
-  <div class="project-layout">
-    <div class="project-media">
-      <video class="project-video" autoplay muted loop playsinline controls preload="metadata">
-        <source src="/AR_drone.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-    <div class="project-details">
-      <p><strong>Problem and Method:</strong> I built an aerial obstacle-avoidance system for a Parrot AR Drone 2, combining visual-inertial EKF state estimation, place recognition, keyframe matching, motion planning, and PID flight control.</p>
-      <p><strong>Evaluation Setting:</strong> Gazebo simulation and real-world flight experiments.</p>
-    </div>
-  </div>
-</article>
-
-<article class="project-item">
   <h4 class="project-title">Dynamic Modeling and Adaptive Sliding Mode Controller Design</h4>
+  <p class="project-meta">Jilin University, 03.2019 – 12.2020</p>
   <div class="project-layout">
     <div class="project-media">
       <img class="project-image" src="/Dynamic_paper.png" alt="Dynamic modeling and adaptive sliding mode control of an onboard craning manipulator">
@@ -112,25 +132,6 @@ I am currently seeking PhD and research assistant positions in **robot learning 
 **Non-Intrusive Human Gestures Prediction System**<br>
 
 **Contribution:** For my bachelor's thesis, I collected and processed ground-based accelerometer measurements and developed a privacy-focused Hidden Markov Model-based system for predicting human gestures. -->
-
-### Learning and Control for Autonomous Systems
-
-<article class="project-item">
-  <h4 class="project-title">World Model-Based Reinforcement Learning for Adaptive Decision-Making</h4>
-  <div class="project-layout">
-    <div class="project-media">
-      <video class="project-video" autoplay muted loop playsinline controls preload="metadata">
-        <source src="/DLR.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-    <div class="project-details">
-      <p><strong>Problem:</strong> Learn long-horizon dynamic lane-allocation decisions in a large-scale system whose network configuration and demand vary over time.</p>
-      <p><strong>Method:</strong> I developed a Dyna-style model-based reinforcement learning framework using learned physics-informed dynamics world models and multi-step synthetic rollouts for policy optimization.</p>
-      <p><strong>Evaluation Setting:</strong> Large-scale microscopic SUMO environments with non-stationary multimodal demand.</p>
-    </div>
-  </div>
-</article>
 
 <!-- <article class="project-item project-item--text-only">
   <h4 class="project-title">Munich City Digital Twin and City Traffic Model Development</h4>
@@ -188,27 +189,28 @@ I am currently seeking PhD and research assistant positions in **robot learning 
 
 ### Peer-Reviewed Conference Papers
 
+
 - `IFAC 2020` Z. Tang, **X. Shan**, and S. Li, "[Dynamic Modeling and Extension Adaptive Sliding Mode Control of Onboard Craning Manipulator](https://doi.org/10.1016/j.ifacol.2021.04.218)," *3rd IFAC Workshop on Cyber-Physical and Human Systems*, Beijing, China, 2020.
   - **About:** Dynamic model and extension adaptive sliding-mode controller for trajectory tracking of an onboard craning manipulator under model uncertainty and external disturbances.<br>**My role:** Derived the manipulator dynamics and contributed to the adaptive sliding-mode controller design, validated in MATLAB simulation.
 - `ITSC 2026, Accepted` Y. Yang, C. Roncoli, J. Zhu, **X. Shan**, and X. Yang, "Cross-Region High-Resolution Traffic State Prediction: A Multi-Source Meta-Learning Approach," *IEEE International Conference on Intelligent Transportation Systems*, Naples, Italy, Sep 2026.
   - **About:** Meta-learning for spatiotemporal traffic prediction: a learned initialization captures dynamics shared across regions and adapts quickly to a new, data-scarce region (pNEUMA dataset).<br>**My role:** Contributed to the meta-learning algorithm design and the experiment design.
 
 
-### Journal Articles Under Review and in Preparation
+### Preprints and Manuscripts
 
-- `In Preparation` **X. Shan**, Y. Huang, Z. Bing, Z. Zhang, X. Yao, K. Huang, and A. Knoll, "[Locomotion Generation for a Rat Robot based on Environmental Changes via Reinforcement Learning](https://doi.org/10.48550/arXiv.2403.11788)," in preparation for submission to *IEEE Robotics and Automation Letters*.
+- `Submitted` **X. Shan**<sup>&#42;</sup>, Y. Huang<sup>&#42;</sup>, Z. Bing, Z. Zhang, X. Yao, K. Huang, and A. Knoll (<sup>&#42;</sup>equal contribution), "[Locomotion Generation for a Rat Robot based on Environmental Changes via Reinforcement Learning](https://doi.org/10.48550/arXiv.2403.11788)," revised version submitted to *RSS 2027*; earlier version on arXiv, 2024.
   - **About:** RL locomotion for the small rat robot NeRmo with limited onboard IMU sensing: Fourier features from gait-frequency analysis and a multi-task reward enable adaptation to ramps, stairs, and spiral stairs in simulation.<br>**My role:** Co-first author (equal contribution), based on my master's thesis (grade 1.0); designed the IMU features and rewards, trained and evaluated the PPO policies, and wrote the paper.
-- `Under Review` N. Yang, **X. Shan**, T. Guo, I. Yamnenko, and C. Antoniou, "[Few-Shot Adaptation for Detecting New Transport Modes using MAML-Optimized Prototypical Mixture-of-Experts Networks](http://dx.doi.org/10.2139/ssrn.6570251)," submitted to *Information Fusion*.
+- `Under Review` N. Yang, **X. Shan**, T. Guo, I. Yamnenko, and C. Antoniou, "[Few-Shot Adaptation for Detecting New Transport Modes using MAML-Optimized Prototypical Mixture-of-Experts Networks](http://dx.doi.org/10.2139/ssrn.6570251)," submitted to *Transportation Research Part C*; SSRN preprint.
   - **About:** Few-shot detection of new transport modes from GPS trajectories with a MAML-optimized prototypical network, a mixture-of-experts encoder, and open-set recalibration, robust to noisy or missing GPS.<br>**My role:** Contributed to the algorithm design and the paper writing.
-- `In Preparation` **X. Shan** and C. Roncoli, "TransDyn-RL: World Model-Based Reinforcement Learning for Dynamic Lane Allocation," in preparation for submission to *IEEE Transactions on Intelligent Transportation Systems*.
+- `In Preparation` **X. Shan** and C. Roncoli, "TransDyn-RL: Model-Based Reinforcement Learning for Dynamic Lane Allocation," manuscript in preparation.
   - **About:** Dyna-style model-based RL for dynamic lane allocation in SUMO: an MLP transition model trained with multi-step losses generates short synthetic rollouts for PPO, although delayed lane-clearance effects are not directly observed.<br>**My role:** First author; built the full pipeline, from simulator data collection and the transition model to PPO training, evaluation, and diagnostics.
 
 
 ## Honors and Awards
 
-- Master's thesis grade **1.0 (100/100) highest score**, Technical University of Munich.
+- Master's thesis grade **1.0 (the highest grade)**, Technical University of Munich.
 - **Academic Scholarship** (x4), Jilin University.
-- Excellent College Student and Excellent College Student Leader (x4), Jilin University.
+- College Excellent Student (2017–18); College Excellent Student Leader (3 times, 2018–2021), Jilin University.
 
 <!-- ## Education
 
@@ -225,5 +227,6 @@ Selected coursework: Control Theory, Modern Control Theory, Pattern Recognition,
 ## Technical Skills
 
 - **Programming and frameworks:** Python (PyTorch, OpenCV, TensorFlow, SciPy), C/C++, ROS, MATLAB, Simulink
-- **Tools and platforms:** Gazebo, MuJoCo, Unity, Docker, Git, Linux, LaTeX
-- **Languages:** Mandarin (native), English (proficient), German (intermediate), Dutch (basic)
+- **Robots:** KUKA LBR iiwa (physical), Parrot AR Drone 2 (physical), NeRmo quadruped (simulation)
+- **Tools and platforms:** Gazebo, MuJoCo, LIBERO, LeRobot (SmolVLA), SUMO, Unity, Docker, Git, Linux, LaTeX
+- **Languages:** Mandarin (native), English (IELTS 7.0), German (intermediate), Dutch (basic)
